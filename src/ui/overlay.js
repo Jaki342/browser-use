@@ -1,3 +1,4 @@
+import CREDITS from '../data/credits.json';
 import { CAR_FEATURES, PREMIUM, STATS, SIGNS, STOPS, DAYS, LETTER, DEPARTURE } from '../data/trip.js';
 import { FOOD } from './food.js';
 
@@ -20,7 +21,7 @@ const sign = (k) => `<aside class="roadsign ${k}"><b>${SIGNS[k][0]}</b><p>${SIGN
 export function enter(seg) { document.body.dataset.seg = seg.type; VIEW[seg.type](seg); feat = -1; }
 let feat = -1;
 export function tick({ seg, l }) {
-  if (seg.type === 'ad') { const T = [4.2, 7.4, 10.4, 13.4, 16.4]; let k = -1; while (k < 4 && l >= T[k + 1]) k++; if (k !== feat) { feat = k; layer.classList.toggle('past-title', k >= 0); layer.querySelector('.ad-lines').innerHTML = k < 0 ? '' : CAR_FEATURES[k].map((f, i) => `<li style="--d:${i * 0.5}s">${f}</li>`).join(''); } layer.classList.toggle('closing', l > 17.6 && false); }
+  if (seg.type === 'ad') { const T = [4.2, 7.4, 10.4, 13.4, 16.4]; let k = -1; while (k < 4 && l >= T[k + 1]) k++; if (k !== feat) { feat = k; layer.classList.toggle('past-title', k >= 0); layer.querySelector('.ad-lines').innerHTML = k < 0 ? '' : CAR_FEATURES[k].map((f, i) => `<li style="--d:${i * 0.5}s">${f}</li>`).join(''); } layer.classList.toggle('closing', l > 18.8); }
   if (seg.type === 'premium') layer.classList.toggle('reserved', l > 7);
   if (seg.type === 'stats') stats.forEach((b, i) => { const n = +b.dataset.n; if (Number.isNaN(n)) return; const u = Math.min(1, Math.max(0, (l - 0.4 - i * 0.7) / 1.3)); b.textContent = String(Math.round(n * (1 - (1 - u) ** 3))).replace(/\B(?=(\d{3})+$)/, '.'); });
   if (seg.type === 'letter') {
@@ -29,12 +30,16 @@ export function tick({ seg, l }) {
   }
 }
 
+const esc = (t) => t.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+/** Avtorji fotografij (licence CC zahtevajo navedbo). */
+const credits = (d) => { const l = d.stops.filter((s) => CREDITS[s]); return l.length ? `<details class="credits"><summary>Avtorji fotografij</summary>${l.map((s) => { const c = CREDITS[s]; return `<p>${STOPS[s].name}: <a href="${esc(c.page)}" target="_blank" rel="noopener">${esc(c.by)}</a>, ${c.licurl ? `<a href="${esc(c.licurl)}" target="_blank" rel="noopener">${esc(c.lic)}</a>` : esc(c.lic)}, obrezano</p>`; }).join('')}</details>` : ''; };
+
 export function journal(day = 1) {
   const d = DAYS[day - 1], el = document.querySelector('#journal');
   el.querySelector('.pages').innerHTML = `<div class="tabs" role="group" aria-label="Izberi dan">${DAYS.map((x) => `<button data-day="${x.n}" ${x.n === day ? 'aria-current="true"' : ''}>${x.n}. dan</button>`).join('')}</div>
     <h2>${d.title}</h2><p class="route-line">${names(d)}<br><strong>Vožnja: ${d.time}</strong></p>
     <div class="places">${d.stops.map((s) => `<article><img src="${photo(s)}" alt="${STOPS[s].name}" loading="lazy"><div><h3>${STOPS[s].name}</h3><p>${STOPS[s].see}</p><p class="eat">${FOOD[STOPS[s].food]}<span>${STOPS[s].eat}</span></p></div></article>`).join('')}</div>
-    <p><strong>Najlepši razgledi:</strong> ${d.views}</p><p class="note">${d.note}</p><button class="btn small" data-goto="${day}">Predvajaj ta dan</button>`;
+    <p><strong>Najlepši razgledi:</strong> ${d.views}</p><p class="note">${d.note}</p><button class="btn small" data-goto="${day}">Predvajaj ta dan</button>${credits(d)}`;
   if (!el.open) el.showModal(); el.scrollTop = 0;
 }
 

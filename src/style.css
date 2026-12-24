@@ -86,7 +86,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .v-ad .ad-title { position: absolute; left: var(--pad); bottom: calc(var(--foot) + 3vh); font-size: clamp(56px, 8.6vw, 140px); text-shadow: 0 3px 24px #1d1210; transition: opacity .4s; }
 .ad-title span, .ad-title em { display: block; font: 800 clamp(20px, 2vw, 32px)/1.25 var(--text); } .ad-title em { font: 700 clamp(28px, 3.6vw, 58px)/1.2 var(--show); color: var(--gold); }
 .ad-title { animation: rise 1s both .4s; }
-.past-title .ad-title { opacity: 0; } .ad-end { display: none; }
+.past-title .ad-title { opacity: 0; } .ad-end { display: none; position: absolute; left: var(--pad); bottom: calc(var(--foot) + 4vh); font: 700 clamp(30px, 3.4vw, 54px)/1.12 var(--show); color: #ffd98a; max-width: 14em; } .closing .ad-lines { display: none; } .closing .ad-end { display: block; animation: rise .8s both; }
 .ad-lines { position: absolute; left: var(--pad); top: 50%; translate: 0 -50%; width: min(38%, 560px); padding: 0; list-style: none; display: grid; gap: .8em; }
 .ad-lines li { font: 700 clamp(28px, 3vw, 50px)/1.12 var(--show); animation: rise .6s both var(--d); } .ad-lines li + li { color: #ffd98a; }
 .v-premium { display: flex; flex-direction: column; justify-content: center; padding: 60px var(--pad) var(--foot); }
@@ -147,4 +147,15 @@ dialog { margin: auto; border: 0; border-radius: 18px; background: #fff6e3; colo
 
 @media print {
   @page { size: A4 portrait; margin: 12mm; } html, body { overflow: visible; background: #fff; height: auto; } body > *:not(#tickets) { display: none !important; } #tickets { position: static; display: block; width: 100%; max-width: none; max-height: none; padding: 0; background: #fff; overflow: visible; } #tickets > :not(.ticket-list), #tickets .btn { display: none; } #tickets figure { break-inside: avoid; } #tickets img { filter: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
+.credits { margin-top: 20px; font-size: 15px; } .credits summary { cursor: pointer; padding: 10px 0; } .credits p { margin: 4px 0; } .credits a { color: inherit; }
+
+/* Ležeč telefon: malo višine */
+@media (max-height: 480px) and (orientation: landscape) {
+  .v-letter { padding: 6px 16px 70px; } .letter { font-size: 15px; line-height: 1.2; } .letter > p { margin-bottom: .3em; } .letter .hi, .letter .key { font-size: 20px; } .letter .sign-off strong { font-size: 27px; }  .sign-off p { font-size: 15px; }
+  .v-end { padding: 8px 16px 72px; } .end-card h2 { font-size: 23px; max-width: 16em; margin: 0 auto; } .count { margin: 4px 0; } .count b { font-size: 38px; line-height: 1.1; } .end-card p { font-size: 15px; margin: 0 0 8px; } .end-card .btn { font-size: 17px; padding: 8px 16px; min-height: 44px; }
+  .collage figure:nth-child(n) { width: 17vw; } .collage figure:nth-child(n + 5) { display: none; } .collage figure:nth-child(-n + 4) { display: block; }
+  .v-premium { background: linear-gradient(90deg, #2b1711e0 60%, #2b171100); }
+  .v-stats { grid-template-columns: repeat(2, auto); gap: 0 18px; width: 44%; } .v-stats b { font-size: 30px; line-height: 1.1; } .v-stats span { font-size: 14px; }
 }

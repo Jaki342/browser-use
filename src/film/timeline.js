@@ -2,7 +2,7 @@ import { DAYS } from '../data/trip.js';
 /** Sestavi časovnico filma. legs[i] ustreza i-temu premiku med postanki. */
 export function buildTimeline(legs) {
   const segs = []; let t = 0; const add = (s) => { s.t0 = t; t += s.dur; s.t1 = t; segs.push(s); return s; };
-  add({ type: 'ad', dur: 19.5, music: 'balkan' }); add({ type: 'premium', dur: 9.5, music: 'balkan' }); add({ type: 'stats', dur: 9.5, music: 'balkan' });
+  add({ type: 'ad', dur: 22, music: 'balkan' }); add({ type: 'premium', dur: 9.5, music: 'balkan' }); add({ type: 'stats', dur: 9.5, music: 'balkan' });
   const signs = { 1: 'foto', 2: 'cevap', 4: 'cik', 7: 'opozorilo', 8: 'premium', 10: 'pivo', 15: 'cik2' };
   let i = 0; const dayStart = [];
   for (const d of DAYS) { dayStart.push(t); d.stops.forEach((stop, k) => {
