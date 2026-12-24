@@ -2,12 +2,42 @@
 <html lang="sl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nov projekt</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0c1b3a">
+  <title>Božično darilo za mami in atija</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
 </head>
-<body>
-  <main id="app"></main>
-  <script type="module" src="main.js"></script>
+<body class="is-opening">
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div id="tilt" aria-hidden="true"></div>
+  <div id="scrim" aria-hidden="true"></div>
+  <main id="layer" aria-live="polite"></main>
+  <div id="fade"></div>
+
+  <div id="loading"><p>Božička ravno zavijata darilo …</p></div>
+
+  <nav id="tools" aria-label="Pripomočki">
+    <button data-act="sound" aria-pressed="true">Zvok</button>
+    <button data-act="journal" class="film-only">Dnevnik poti</button>
+    <button data-act="tickets" class="film-only">Vozovnici</button>
+  </nav>
+  <nav id="controls" class="film-only" aria-label="Predvajanje">
+    <button id="play" aria-label="Ustavi"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="i-play" d="M7 4l13 8-13 8z"/></svg></button>
+    <div id="route"><div id="route-fill"></div><div id="route-car" aria-hidden="true"><svg viewBox="0 0 64 28"><path d="M3 20c-1-6 1-12 6-15 8-3 22-3 29 0l8 6c8 1 14 3 15 9z" fill="#b57a43"/><path d="M10 11c1-3 3-4 6-4h6v5H9zM25 7h7c4 0 6 2 9 5H25z" fill="#22333a"/><circle cx="16" cy="21" r="6" fill="#1a1412"/><circle cx="16" cy="21" r="2.6" fill="#ddd"/><circle cx="49" cy="21" r="6" fill="#1a1412"/><circle cx="49" cy="21" r="2.6" fill="#ddd"/></svg></div></div>
+    <button id="replay" aria-label="Predvajaj od začetka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1L6 6l6 5V7a5.5 5.5 0 1 1-5.5 5.5h-2A7.5 7.5 0 1 0 12 5z"/></svg></button>
+  </nav>
+
+  <dialog id="tickets" aria-label="Vozovnici">
+    <button class="close" data-close aria-label="Zapri">×</button>
+    <h2>Vajini vozovnici</h2>
+    <div class="ticket-list"></div>
+    <button class="btn" data-act="print">Natisni obe vozovnici</button>
+  </dialog>
+  <dialog id="journal" aria-label="Dnevnik poti">
+    <button class="close" data-close aria-label="Zapri">×</button>
+    <div class="pages"></div>
+  </dialog>
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>
