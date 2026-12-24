@@ -1,1 +1,121 @@
-{}
+{
+ "rastoke": {
+  "title": "Slunj, Rastoke, view on waterfall from the north.JPG",
+  "by": "neznan avtor (javna last)",
+  "lic": "Public domain",
+  "licurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Slunj,_Rastoke,_view_on_waterfall_from_the_north.JPG"
+ },
+ "plitvice": {
+  "title": "Cascade of waterfalls in Plitvice Lakes National Park.jpg",
+  "by": "Zysko serhii",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cascade_of_waterfalls_in_Plitvice_Lakes_National_Park.jpg"
+ },
+ "bihac": {
+  "title": "Štrbački buk 1.jpg",
+  "by": "Julian Nyča",
+  "lic": "CC BY-SA 3.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%C5%A0trba%C4%8Dki_buk_1.jpg"
+ },
+ "jajce": {
+  "title": "Jajce – Pliva waterfall.jpg",
+  "by": "Julian Nyča",
+  "lic": "CC BY-SA 3.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jajce_%E2%80%93_Pliva_waterfall.jpg"
+ },
+ "travnik": {
+  "title": "Travnik Festung 1.JPG",
+  "by": "Julian Nyča",
+  "lic": "CC BY-SA 3.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Travnik_Festung_1.JPG"
+ },
+ "konjic": {
+  "title": "Konjic Stari most 3.jpg",
+  "by": "Julian Nyča",
+  "lic": "CC BY-SA 3.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Konjic_Stari_most_3.jpg"
+ },
+ "mostar": {
+  "title": "Mostar Old Town Panorama 2007.jpg",
+  "by": "Ramirez",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mostar_Old_Town_Panorama_2007.jpg"
+ },
+ "blagaj": {
+  "title": "Vrelo Bune i tekija.jpg",
+  "by": "CJ",
+  "lic": "CC BY 2.0",
+  "licurl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Vrelo_Bune_i_tekija.jpg"
+ },
+ "trebinje": {
+  "title": "Puente Arslanagić, Trebinje, Bosnia y Herzegovina, 2014-04-14, DD 28.jpg",
+  "by": "Diego Delso",
+  "lic": "CC BY-SA 3.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Puente_Arslanagi%C4%87,_Trebinje,_Bosnia_y_Herzegovina,_2014-04-14,_DD_28.jpg"
+ },
+ "perast": {
+  "title": "Church of Our Lady of the Rocks, Perast.jpg",
+  "by": "Jocelyn Erskine-Kellie",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Church_of_Our_Lady_of_the_Rocks,_Perast.jpg"
+ },
+ "kotor": {
+  "title": "Kotor, Montenegro.jpg",
+  "by": "Ronnie Pander (Wikivoyage)",
+  "lic": "Public domain",
+  "licurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Kotor,_Montenegro.jpg"
+ },
+ "dubrovnik": {
+  "title": "Casco viejo de Dubrovnik, Croacia, 2014-04-14, DD 07.JPG",
+  "by": "Diego Delso",
+  "lic": "CC BY-SA 3.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Casco_viejo_de_Dubrovnik,_Croacia,_2014-04-14,_DD_07.JPG"
+ },
+ "ston": {
+  "title": "Croatia-02147 - Walls of Ston (10091720635).jpg",
+  "by": "Dennis G. Jarvis",
+  "lic": "CC BY-SA 2.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Croatia-02147_-_Walls_of_Ston_(10091720635).jpg"
+ },
+ "split": {
+  "title": "Riva promenade in Split, Croatia (48693340418).jpg",
+  "by": "dronepicr",
+  "lic": "CC BY 2.0",
+  "licurl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Riva_promenade_in_Split,_Croatia_(48693340418).jpg"
+ },
+ "zadar": {
+  "title": "Church of St. Donatus in the Old Town of Zadar, Croatia (48670499212).jpg",
+  "by": "dronepicr",
+  "lic": "CC BY 2.0",
+  "licurl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Church_of_St._Donatus_in_the_Old_Town_of_Zadar,_Croatia_(48670499212).jpg"
+ },
+ "sarajevo": {
+  "title": "Sarajevo - Sebilj (49090400881).jpg",
+  "by": "Fred Romero",
+  "lic": "CC BY 2.0",
+  "licurl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sarajevo_-_Sebilj_(49090400881).jpg"
+ },
+ "jablanica": {
+  "title": "Ostrožac, Jablanicko jezero i most 20070603 113.jpg",
+  "by": "Ante Perkovic",
+  "lic": "CC BY-SA 3.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ostro%C5%BEac,_Jablanicko_jezero_i_most_20070603_113.jpg"
+ }
+}

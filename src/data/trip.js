@@ -14,7 +14,9 @@ export const CAR_FEATURES = [
   ['Neomejeno število čevap stopov, v razumnih mejah', 'Spontani postanki za fotografiranje'],
   ['Čik pavze po naročilu, kljub temu da voznika kajenja ne podpirata', 'Izbiranje glasbe po demokratičnem postopku'],
 ];
+export const DRIVE_MAX = 'Največ 3–4 ure vožnje na dan';
 export const PREMIUM = [
+  'Največ 3–4 ure vožnje na dan, vmes pa postanki',
   'Dva osebna voznika', 'Udobni sedeži spredaj in zadaj', 'Organizirana pot in nastanitve', 'Sedem dni družinskih dogodivščin',
   'Panoramski razgledi skozi stranska stekla', 'Čevap postanki po potrebi', 'Kavne pavze brez posebnega doplačila',
   'Čik pavze, kljub temu da voznika kajenja ne podpirata', 'Prostoren prtljažnik za lokalne dobrote', 'Popolna odsotnost skrbi glede navigacije in parkiranja',
@@ -56,19 +58,19 @@ export const STOPS = {
 };
 
 export const DAYS = [
-  { n: 1, title: 'Slapovi za dobrodošlico', from: 'sela', stops: ['rastoke', 'plitvice', 'bihac'], time: '2 h 55 min',
+  { n: 1, title: 'Slapovi za dobrodošlico', from: 'sela', stops: ['rastoke', 'plitvice', 'bihac'], time: 'približno 3 h',
     views: 'Razgledišče nad Velikim slapom in lesene poti čez Plitvička jezera.', note: 'Prvi čevap stop pričakujemo že prvi večer. Nihče ne bo presenečen.' },
-  { n: 2, title: 'V srce Bosne', from: 'bihac', stops: ['jajce', 'travnik', 'sarajevo'], time: '4 h 10 min',
+  { n: 2, title: 'V srce Bosne', from: 'bihac', stops: ['jajce', 'travnik', 'sarajevo'], time: 'približno 4 h',
     views: 'Slap v Jajcu z nasprotnega brega in sončni zahod z Rumene tabije.', note: 'Primerjava ćevapov iz Travnika in Sarajeva je strogo znanstvena.' },
-  { n: 3, title: 'Ob smaragdni Neretvi', from: 'sarajevo', stops: ['konjic', 'jablanica', 'mostar'], time: '2 h',
+  { n: 3, title: 'Ob smaragdni Neretvi', from: 'sarajevo', stops: ['konjic', 'jablanica', 'mostar'], time: 'približno 2 h',
     views: 'Soteska Neretve med Jablanico in Mostarjem ter pogled na Stari most z obrežja.', note: 'Skakanje z mostu ni vključeno v ceno. Ploskanje skakalcem je.' },
-  { n: 4, title: 'Izviri, vino in gore', from: 'mostar', stops: ['blagaj', 'trebinje', 'kotor'], time: '3 h 25 min',
+  { n: 4, title: 'Izviri, vino in gore', from: 'mostar', stops: ['blagaj', 'trebinje', 'kotor'], time: 'približno 3,5 h',
     views: 'Hercegovska Gračanica nad Trebinjem in spust proti Boki Kotorski.', note: 'Pivo in vino sta rezervirana za zadnja sedeža. Spredaj se pije kava.' },
-  { n: 5, title: 'Pod črnogorskimi vršaci', from: 'kotor', stops: ['perast', 'dubrovnik'], time: '1 h 45 min',
+  { n: 5, title: 'Pod črnogorskimi vršaci', from: 'kotor', stops: ['perast', 'dubrovnik'], time: 'slabi 2 h',
     views: 'Gore nad Boko Kotorsko in panorama z gore Srđ.', note: 'Kdor bo štel stopnice na obzidju, si prisluži dodaten sladoled.' },
-  { n: 6, title: 'Kamnita mesta', from: 'dubrovnik', stops: ['ston', 'split', 'zadar'], time: '4 h 20 min',
+  { n: 6, title: 'Kamnita mesta', from: 'dubrovnik', stops: ['ston', 'split', 'zadar'], time: 'približno 4 h',
     views: 'Stonsko obzidje, Pelješki most in sončni zahod v Zadru.', note: 'Najdaljša vožnja, zato bo glasba izbrana še posebej demokratično. Voznika imata veto.' },
-  { n: 7, title: 'Domov s polnim prtljažnikom', from: 'zadar', stops: ['sela'], time: '2 h 50 min',
+  { n: 7, title: 'Domov s polnim prtljažnikom', from: 'zadar', stops: ['sela'], time: 'približno 3 h',
     views: 'Velebit v vzvratnem ogledalu.', note: 'Voznika sprejemata plačilo v dobri volji, kavi in občasnih čevapih.' },
 ];
 

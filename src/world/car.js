@@ -62,7 +62,7 @@ const wsZ = (x) => sideZ(x, (yBelt(x) + yTop(x)) / 2) * 0.9;
 
 export function makeCar({ passengers = true } = {}) {
   const car = new THREE.Group(), body = new THREE.Group(); car.add(body);
-  const paint = new THREE.MeshPhysicalMaterial({ color: '#8f5f34', metalness: 0.75, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.05, side: THREE.DoubleSide, envMapIntensity: 1.25 });
+  const paint = new THREE.MeshPhysicalMaterial({ color: '#6c442b', metalness: 0.64, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.05, side: THREE.DoubleSide, envMapIntensity: 1.25 });
   const black = new THREE.MeshStandardMaterial({ color: '#0b0c0e', roughness: 0.35, metalness: 0.2, side: THREE.DoubleSide });
   const matte = new THREE.MeshStandardMaterial({ color: '#15161a', roughness: 0.8, side: THREE.DoubleSide });
   const chrome = new THREE.MeshStandardMaterial({ color: '#e8e6e0', roughness: 0.18, metalness: 1, side: THREE.DoubleSide });

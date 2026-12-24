@@ -48,4 +48,5 @@ Mapo `dist/` lahko naložiš na katerokoli gostovanje statičnih strani. Datotek
 - Višine: [Terrain Tiles na AWS](https://registry.opendata.aws/terrain-tiles/) (Mapzen; med viri SRTM, GMTED2010, ETOPO1 in EU-DEM, izdelan s financiranjem Evropske unije).
 - Meje: Natural Earth, javna last.
 - Glasba: balkanska in zaključna tema sta izvirni in nastajata sproti v brskalniku, božična je ljudska »We Wish You a Merry Christmas«.
+- Fotografije: Wikimedia Commons, večinoma licence CC BY in CC BY-SA; avtorji in povezave so v `src/data/credits.json` in v dnevniku poti. Ob menjavi fotografije popravi tudi to datoteko. Domača vas je ilustracija.
 - Pisavi: Oleo Script in Alegreya Sans, SIL Open Font License.

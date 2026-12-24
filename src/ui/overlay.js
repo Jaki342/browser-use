@@ -1,5 +1,5 @@
 import CREDITS from '../data/credits.json';
-import { CAR_FEATURES, PREMIUM, STATS, SIGNS, STOPS, DAYS, LETTER, DEPARTURE } from '../data/trip.js';
+import { DRIVE_MAX, CAR_FEATURES, PREMIUM, STATS, SIGNS, STOPS, DAYS, LETTER, DEPARTURE } from '../data/trip.js';
 import { FOOD } from './food.js';
 
 const layer = document.querySelector('#layer');
@@ -11,7 +11,7 @@ let stats = [], letterLen = 0;
 const VIEW = {
   ad: () => set('v-ad', `<h1 class="ad-title"><span>Vaše uradno potovalno vozilo</span>Hyundai i30<em>Balkan Family Edition</em></h1><ul class="ad-lines"></ul><p class="ad-end">Vozovnici za zadnja sedeža sta že rezervirani!</p>`),
   premium: () => set('v-premium', `<h2>Balkan Family Premium</h2><ul>${PREMIUM.map((p, i) => `<li style="--d:${0.35 + i * 0.52}s">${p}</li>`).join('')}</ul>`),
-  stats: () => { set('v-stats', STATS.map(([n, l], i) => `<div style="--d:${0.3 + i * 0.7}s"><b data-n="${n}">${typeof n === 'number' ? 0 : n}</b><span>${l}</span></div>`).join('')); stats = [...layer.querySelectorAll('b')]; },
+  stats: () => { set('v-stats', `<p class="promise">${DRIVE_MAX}<span>Nikamor se nam ne mudi. Vmes so kava, razgledi in čevapi.</span></p>` + STATS.map(([n, l], i) => `<div style="--d:${0.3 + i * 0.7}s"><b data-n="${n}">${typeof n === 'number' ? 0 : n}</b><span>${l}</span></div>`).join('')); stats = [...layer.querySelectorAll('b')]; },
   drive: (s) => set('v-drive', (s.title ? `<header class="day"><p>${s.day.n}. dan</p><h2>${s.day.title}</h2><p class="leg">${names(s.day)}</p><p class="time">Vožnja: ${s.day.time}</p></header>` : '') + (s.sign ? sign(s.sign) : '')),
   stop: (s) => { const p = STOPS[s.stop]; set('v-stop', `<figure class="postcard"><img src="${photo(s.stop)}" alt="${p.name}"><figcaption>Lep pozdrav, ${p.name}!</figcaption></figure><div class="stop-text"><h2>${p.name}</h2><p>${p.see}</p><p class="eat">${FOOD[p.food]}<span>Na krožniku: ${p.eat}</span></p></div>`); },
   letter: () => { set('v-letter', `<div class="letter">${LETTER.map((l, i) => `<p class="${i === 0 ? 'hi' : i === 4 ? 'key' : ''}"><span></span><i>${l}</i></p>`).join('')}<div class="sign-off"><strong>Vesel božič, mami in ati!</strong><p>Z ljubeznijo,<br>Jakob in Nika <span class="heart">❤</span></p></div></div>`); letterLen = LETTER.reduce((a, l) => a + l.length + 14, 0); },
@@ -37,7 +37,7 @@ const credits = (d) => { const l = d.stops.filter((s) => CREDITS[s]); return l.l
 export function journal(day = 1) {
   const d = DAYS[day - 1], el = document.querySelector('#journal');
   el.querySelector('.pages').innerHTML = `<div class="tabs" role="group" aria-label="Izberi dan">${DAYS.map((x) => `<button data-day="${x.n}" ${x.n === day ? 'aria-current="true"' : ''}>${x.n}. dan</button>`).join('')}</div>
-    <h2>${d.title}</h2><p class="route-line">${names(d)}<br><strong>Vožnja: ${d.time}</strong></p>
+    <h2>${d.title}</h2><p class="route-line">${names(d)}<br><strong>Vožnja: ${d.time}</strong> (${DRIVE_MAX.toLowerCase()})</p>
     <div class="places">${d.stops.map((s) => `<article><img src="${photo(s)}" alt="${STOPS[s].name}" loading="lazy"><div><h3>${STOPS[s].name}</h3><p>${STOPS[s].see}</p><p class="eat">${FOOD[STOPS[s].food]}<span>${STOPS[s].eat}</span></p></div></article>`).join('')}</div>
     <p><strong>Najlepši razgledi:</strong> ${d.views}</p><p class="note">${d.note}</p><button class="btn small" data-goto="${day}">Predvajaj ta dan</button>${credits(d)}`;
   if (!el.open) el.showModal(); el.scrollTop = 0;

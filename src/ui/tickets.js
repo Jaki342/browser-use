@@ -19,7 +19,7 @@ export function drawTicket(t) {
   const field = (x, y, l, v, s = 62, max = 780) => { g.fillStyle = '#93583a'; F(700, 36); g.fillText(l, x, y); g.fillStyle = '#2b1711'; F(800, s); g.fillText(v, x, y + s + 2, max); };
   field(96, 510, t.role, t.name, 92, 860); field(1010, 510, 'Sedež', t.seat, 80, 420); field(1440, 510, 'Razred', t.cls, 52, 320);
   field(96, 690, 'Odhod', 'Sela pri Dobovi', 62, 460); field(600, 690, 'Termin', '1.–7. maj 2027', 62, 420); field(1080, 690, 'Osebna voznika', 'Jakob in Nika', 62, 460);
-  field(96, 840, 'Vozilo', 'Hyundai i30 karavan, kovinsko rjavo-zlate barve', 52, 1500);
+  field(96, 840, 'Vozilo', 'Hyundai i30 karavan, kovinsko rjavo-bronaste barve', 52, 1090); field(1250, 840, 'Vožnja', 'največ 3–4 ure na dan', 52, 500);
   g.fillStyle = '#7a5a48'; F(500, 36); g.fillText('Datum se lahko nekoliko spremeni glede na razpoložljivost.', 96, 990);
   // Odrezek
   g.strokeStyle = '#fff3da'; g.setLineDash([22, 20]); g.lineWidth = 7; g.beginPath(); g.moveTo(STUB, 40); g.lineTo(STUB, H - 40); g.stroke(); g.setLineDash([]);
