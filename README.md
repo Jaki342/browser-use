@@ -1,6 +1,6 @@
 # Balkan Road Trip 2027
 
-Interaktivno božično darilo: Božička raztrgata paket, iz njega priletita vozovnici, nato pa se v 3D začne približno štiriminutni film o sedemdnevnem potovanju.
+Interaktivno božično darilo: Božička raztrgata paket, iz njega priletita vozovnici, nato pa se v 3D začne približno devetminutni film o osemdnevnem potovanju.
 
 ## Zagon
 

@@ -22,6 +22,7 @@
     <button data-act="journal" class="film-only">Dnevnik poti</button>
     <button data-act="tickets" class="film-only">Vozovnici</button>
   </nav>
+  <div id="country" class="film-only" hidden></div>
   <nav id="controls" class="film-only" aria-label="Predvajanje">
     <button id="play" aria-label="Ustavi"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="i-play" d="M7 4l13 8-13 8z"/></svg></button>
     <div id="route"><div id="route-fill"></div><div id="route-car" aria-hidden="true"><svg viewBox="0 0 64 28"><path d="M3 20c-1-6 1-12 6-15 8-3 22-3 29 0l8 6c8 1 14 3 15 9z" fill="#80502f"/><path d="M10 11c1-3 3-4 6-4h6v5H9zM25 7h7c4 0 6 2 9 5H25z" fill="#22333a"/><circle cx="16" cy="21" r="6" fill="#1a1412"/><circle cx="16" cy="21" r="2.6" fill="#ddd"/><circle cx="49" cy="21" r="6" fill="#1a1412"/><circle cx="49" cy="21" r="2.6" fill="#ddd"/></svg></div></div>
@@ -37,6 +38,10 @@
   <dialog id="journal" aria-label="Dnevnik poti">
     <button class="close" data-close aria-label="Zapri">×</button>
     <div class="pages"></div>
+  </dialog>
+  <dialog id="zoom" aria-label="Fotografija">
+    <button class="close" data-close aria-label="Zapri">×</button>
+    <div class="big"></div>
   </dialog>
   <script type="module" src="/src/main.js"></script>
 </body>

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { BORDERS } from '../data/trip.js';
 import { MAP, PLACES, LEGS, RIVERS, COUNTRIES } from '../data/geo.js';
 import { clamp, smooth, rng, box, canvasTexture, lerp } from './kit.js';
 
@@ -83,6 +84,14 @@ export async function makeMap(quality) {
     }
   }
 
+  // Mejni prehodi: raven prostor ob cesti
+  const gates = BORDERS.map((b) => {
+    const { P } = legs[b.leg], g = MAP.toXZ(...b.at); let k = 0, m = Infinity; P.forEach((p, i) => { const d = Math.hypot(p.x - g.x, p.z - g.z); if (d < m) { m = d; k = i; } });
+    const a = P[Math.max(0, k - 4)], c = P[Math.min(P.length - 1, k + 4)], dir = Math.atan2(-(c.z - a.z), c.x - a.x), p = P[k], y = Math.max(0.35, sample(H, p.x, p.z)), [u, v] = idx(p.x, p.z);
+    for (let j = Math.floor(v - 9); j <= v + 9; j++) for (let i = Math.floor(u - 9); i <= u + 9; i++) { if (i < 0 || j < 0 || i >= NX || j >= NZ) continue; const q = j * NX + i; H[q] = lerp(y, H[q], smooth(4.5, 9, Math.hypot(i - u, j - v))); }
+    return { x: p.x, y, z: p.z, s: p.s, dir, yaw: Math.atan2(-Math.cos(dir), Math.sin(dir)) };
+  });
+
   const group = new THREE.Group(), U = { time: { value: 0 }, reveal: { value: 1 }, wide: { value: 0.01 }, day: { value: 1 } };
   group.add(terrain(H, U)); group.add(sea(U));
 
@@ -119,12 +128,12 @@ export async function makeMap(quality) {
   for (const b of borders) { const g = new THREE.BufferGeometry().setFromPoints(b.map(([x, z]) => new THREE.Vector3(x, Math.max(0, height(x, z)) + 0.5, z))); const l = new THREE.Line(g, borderMat); l.computeLineDistances(); group.add(l); }
 
   const near = (x, z, list, r) => list.some((s) => Math.hypot(s.x - x, s.z - z) < r);
-  const siteList = Object.values(sites);
+  const siteList = [...Object.values(sites), ...gates];
   const vegetation = plant({ front, legs, height, siteList, near, quality, U, roadHash: hash(road), riverHash: hash(rivers.flat()) }); group.add(vegetation.group);
   const labels = makeLabels(sites, height); group.add(labels.group);
 
   return {
-    group, legs, sites, height, total, U,
+    group, legs, sites, gates, height, total, U,
     /** Položaj avta na etapi: u ∈ [0,1] */
     pose(leg, u) {
       const at = (s) => { const P = leg.P; s = clamp(s, 0, leg.len); let lo = 0, hi = P.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (P[m].s <= s) lo = m; else hi = m; } const t = (s - P[lo].s) / (P[hi].s - P[lo].s || 1); return { x: lerp(P[lo].x, P[hi].x, t), z: lerp(P[lo].z, P[hi].z, t) }; };
@@ -251,12 +260,12 @@ function makeLabels(sites, height) {
     const t = canvasTexture(w, px * 1.9, (g, W2, H2) => { g.font = style; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = px * 0.24; g.strokeStyle = 'rgba(52,28,14,.85)'; g.strokeText(text, W2 / 2, H2 / 2); g.fillStyle = '#fff6df'; g.fillText(text, W2 / 2, H2 / 2); });
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthTest: false, depthWrite: false })); s.userData.r = w / (px * 1.9); s.renderOrder = 6; group.add(s); return s;
   };
-  for (const [k, s] of Object.entries(sites)) { S[k] = { s: make(LABEL[k], 64, '700 64px "Oleo Script"'), y: height(s.road.x, s.road.z) }; S[k].s.position.set(s.road.x, S[k].y + 3, s.road.z); }
+  for (const [k, s] of Object.entries(sites)) { S[k] = { s: make(LABEL[k], 64, '700 64px "Oleo Script", "Naslovi CSZ"'), y: height(s.road.x, s.road.z) }; S[k].s.position.set(s.road.x, S[k].y + 3, s.road.z); }
   const countries = COUNTRIES.map(([n, la, lo]) => { const s = make(n, 56, '800 56px "Alegreya Sans"'), p = MAP.toXZ(la, lo); s.position.set(p.x, 14, p.z); return s; });
   return { group, update(alt, active) {
     for (const [k, { s, y }] of Object.entries(S)) { const on = active === 'all' ? MAIN.includes(k) : active?.includes(k); s.visible = on && alt > 20; const q = alt * 0.055; s.scale.set(q * s.userData.r, q, 1); s.position.y = y + 1.5 + alt * 0.05; s.material.opacity = smooth(20, 34, alt); }
     for (const s of countries) { s.visible = alt > 90; const q = alt * 0.042; s.scale.set(q * s.userData.r, q, 1); s.material.opacity = smooth(90, 150, alt) * 0.75; }
   } };
 }
-const MAIN = ['sela', 'plitvice', 'jajce', 'sarajevo', 'mostar', 'trebinje', 'kotor', 'dubrovnik', 'split', 'zadar'];
-const LABEL = { sela: 'Sela pri Dobovi', rastoke: 'Rastoke', plitvice: 'Plitvice', bihac: 'Bihać', jajce: 'Jajce', travnik: 'Travnik', sarajevo: 'Sarajevo', konjic: 'Konjic', jablanica: 'Jablanica', mostar: 'Mostar', blagaj: 'Blagaj', trebinje: 'Trebinje', kotor: 'Kotor', perast: 'Perast', dubrovnik: 'Dubrovnik', ston: 'Ston', split: 'Split', zadar: 'Zadar' };
+const MAIN = ['sela', 'plitvice', 'banjaluka', 'jajce', 'sarajevo', 'mostar', 'trebinje', 'kotor', 'dubrovnik', 'split', 'zadar'];
+const LABEL = { sela: 'Sela pri Dobovi', rastoke: 'Rastoke', plitvice: 'Plitvice', bihac: 'Bihać', banjaluka: 'Banjaluka', jajce: 'Jajce', travnik: 'Travnik', sarajevo: 'Sarajevo', konjic: 'Konjic', jablanica: 'Jablanica', mostar: 'Mostar', blagaj: 'Blagaj', trebinje: 'Trebinje', kotor: 'Kotor', perast: 'Perast', dubrovnik: 'Dubrovnik', ston: 'Ston', split: 'Split', zadar: 'Zadar' };
